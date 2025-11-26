@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: ./prestamos-backend
+      dockerfile: Dockerfile
+    container_name: prestamos-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./prestamos-backend:/app
+    command: uv run uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      - POSTGRES_USER=prestamos_user
+      - POSTGRES_PASSWORD=prestamos_pass
+      - POSTGRES_DB=prestamos_db
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./prestamos-web
+      dockerfile: Dockerfile
+    container_name: prestamos-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15
+    container_name: prestamos-db
+    restart: always
+    environment:
+      POSTGRES_USER: prestamos_user
+      POSTGRES_PASSWORD: prestamos_pass
+      POSTGRES_DB: prestamos_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

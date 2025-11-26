@@ -1,0 +1,73 @@
+@if (loading) {
+  <div class="loader">Cargando datos...</div>
+}
+
+@if (!loading && mode === 'inventario') {
+  <div class="cards-grid">
+
+    @for (item of dataInventory; track item.Id) {
+      <div class="card card-hover">
+
+        <div class="card-img-container">
+          <img [src]="item.Image_Url || ''" alt="Producto" class="card-img-top">
+
+        </div>
+
+        <div class="card-body">
+          <h3 class="card-title">{{ item.Product_Name }}</h3>
+
+          <p class="card-text">{{ item.Num_Product }}</p>
+
+        </div>
+      </div>
+    }
+
+  </div>
+}
+
+@if (!loading && mode === 'objetos') {
+  <div class="cards-grid">
+
+    @for (item of dataObjects; track item.Id) {
+      <div class="card card-hover">
+
+        <div class="edit-btn-container">
+          <button class="edit-btn btn btn-success-app" (click)="openEditModal(item)">Editar</button>
+        </div>
+
+        <div class="card-img-container">
+          <img [src]="item.Image_Url || ''" alt="Producto" class="card-img-top">
+
+        </div>
+
+        <div class="card-body">
+          <h3 class="card-title">{{ item.Product_Name }}</h3>
+
+          <p class="card-text">{{ item.Num_Product }}</p>
+
+          <p class="card-text">{{ item.Description }}</p>
+
+          <p class="card-status"
+            [ngClass]="{
+              'status-disponible': item.Status,
+              'status-no-disponible': !item.Status
+            }"
+          >
+            {{ item.Status ? "Disponible" : "No Disponible" }}
+          </p>
+
+        </div>
+      </div>
+    }
+
+  </div>
+}
+@if (showEditModal) {
+  <app-modal-edit 
+      [product]="selectedProduct"
+      (updated)="onUpdated($event)"
+      (closed)="closeEditModal()">
+  </app-modal-edit>
+}
+
+

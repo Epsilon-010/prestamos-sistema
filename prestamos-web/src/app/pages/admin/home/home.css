@@ -1,0 +1,49 @@
+.card-custom {
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 40px;
+  border: 2px solid transparent;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+}
+
+
+.card-custom:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bg-1 {
+  background: linear-gradient(135deg, #EEF9E5);
+  border-color: #d6eac8; 
+}
+
+.bg-2 {
+  background: linear-gradient(135deg, #E0FFDB);
+  border-color: #b7e8af; 
+}
+
+.bg-3 {
+  background: linear-gradient(135deg, #FAF2DC);
+  border-color: #e4d5a6; 
+}
+
+
+    .cantidad {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .container {
+  max-width: 110%; 
+}
+
+.list-product-act:hover{
+    transition: transform 0.3s;
+      background: linear-gradient(180deg, #A8E0D0 0%, #8ECDB8 100%);
+
+
+}

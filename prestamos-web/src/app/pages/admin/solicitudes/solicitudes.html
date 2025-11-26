@@ -1,0 +1,63 @@
+<div class="tabs-container">
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === PrestamoEstado.Pendiente"
+            (click)="cambiarTab(PrestamoEstado.Pendiente)">
+      Pendientes
+      <span class="tab-badge">@if (activeTab === PrestamoEstado.Pendiente) { {{ prestamos.length }} }</span>
+    </button>
+
+    <button class="tab" [class.active]="activeTab === PrestamoEstado.En_Curso"
+            (click)="cambiarTab(PrestamoEstado.En_Curso)">
+      En Curso
+      <span class="tab-badge">@if (activeTab === PrestamoEstado.En_Curso) { {{ prestamos.length }} }</span>
+    </button>
+
+    <button class="tab" [class.active]="activeTab === PrestamoEstado.Finalizado"
+            (click)="cambiarTab(PrestamoEstado.Finalizado)">
+      Finalizados
+      <span class="tab-badge">@if (activeTab === PrestamoEstado.Finalizado) { {{ prestamos.length }} }</span>
+    </button>
+
+    <button class="tab" [class.active]="activeTab === PrestamoEstado.Rechazado"
+            (click)="cambiarTab(PrestamoEstado.Rechazado)">
+      Rechazados
+      <span class="tab-badge">@if (activeTab === PrestamoEstado.Rechazado) { {{ prestamos.length }} }</span>
+    </button>
+  </div>
+
+  <div class="tab-content">
+    @if (prestamos.length === 0) {
+      <p>No hay préstamos en esta categoría</p>
+    } @else {
+      <div class="cards">
+        @for (prestamo of prestamos; track prestamo.Id) {
+          <div class="card">
+            <h3>{{ prestamo.product.Description }}</h3>
+            <p><strong>Solicitante:</strong> {{ prestamo.user.Name }} {{ prestamo.user.Last_Name }}</p>
+            <p><strong>Fecha solicitud:</strong> {{ prestamo.Request_Date }}</p>
+            @if (prestamo.Return_Date) {
+              <p><strong>Fecha devolución:</strong> {{ prestamo.Return_Date }}</p>
+            }
+            <p><strong>Status:</strong> {{ prestamo.Status }}</p>
+            @if (prestamo.product.Department) {
+              <p><strong>Área:</strong> {{ prestamo.product.Department }}</p>
+            }
+
+            @if (prestamo.Status === PrestamoEstado.Pendiente) {
+              <div class="actions">
+                <button class="approve" (click)="aprobar(prestamo.Id)">Aprobar ✅</button>
+                <button class="reject" (click)="rechazar(prestamo.Id)">Rechazar ❌</button>
+              </div>
+            }
+
+            @if (prestamo.Status === PrestamoEstado.En_Curso) {
+              <div class="actions">
+                <button class="finish" (click)="finalizar(prestamo.Id)">Finalizar 📅</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

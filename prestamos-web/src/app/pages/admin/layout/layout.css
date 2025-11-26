@@ -1,0 +1,26 @@
+.d-flex {
+  min-height: 100vh;
+}
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+app-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  transition: width 0.3s ease, transform 0.3s ease;
+}
+
+.layout-container.sidebar-closed app-sidebar {
+  width: 0;
+  transform: translateX(-100%);
+}
+
+/* Contenido principal ocupa todo el ancho */
+.main-content {
+  flex-grow: 1;
+  width: 100%;
+  transition: all 0.3s ease;
+}

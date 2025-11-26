@@ -1,0 +1,86 @@
+<nav class="navbar navbar-light navbar-expand bg-white shadow-sm px-3" style="gap: 20px;">
+  <button class="btn btn-outline-secondary btn-mint custom-btn" (click)="onButtonClick()">
+    <i class="bi bi-list"></i>
+  </button>
+
+  @if (tipoMenu === 'objetos') {
+    <div class="flex-grow-1">
+      <div class="py-4 px-4" style="border-radius: 8px;">
+        <div>
+          <h2 class="fw-bold mb-0">Gestión de Objetos</h2>
+          <p class="text-secondary mb-3">Administra los objetos disponibles</p>
+        </div>
+
+        <div class="row align-items-center g-2 gap-4">
+          <div class="col-md-9 position-relative">
+            <input
+              type="text"
+              class="form-control ps-5 py-3 border-0 border-bottom border-2 rounded-3 custom-hover"
+              placeholder="Buscar..."
+            />
+            <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+          </div>
+
+          <div class="col-md-auto">
+            <button
+              class="btn text-black fw-bold px-3 py-2 btn-lg"
+              style="background-color: #8ecdb8; border-radius: 12px;"
+              (click)="abrirModal()">
+              <i class="bi bi-plus-lg me-2"></i> Agregar
+            </button>
+          </div>
+
+          @if (mostrarModal) {
+            <app-modal
+              (save)="guardarItem($event)"
+              (cancel)="cerrarModal()">
+            </app-modal>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (tipoMenu === 'inventario') {
+    <div class="w-100 position-relative">
+      <div class="mb-3">
+        <span class="fw-semibold fs-1 d-block">Inventario</span>
+        <p class="mb-0">Vista detallada del Inventario</p>
+      </div>
+      <div class="w-100 position-relative">
+        <input
+          type="text"
+          class="form-control ps-5 py-3 border-0 border-bottom border-3 rounded-3 search-input w-100"
+          placeholder="Buscar..."
+        />
+        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+      </div>
+    </div>
+  }
+
+  @if (tipoMenu === 'solicitudes') {
+    <div class="w-100 position-relative">
+      <div class="mb-3">
+        <span class="fw-semibold fs-1 d-block">Solicitudes de Préstamo</span>
+        <p class="mb-0">Gestión de las Solicitudes</p>
+      </div>
+      <div class="w-100 position-relative">
+        <input
+          type="text"
+          class="form-control ps-5 py-3 border-0 border-bottom border-3 rounded-3 search-input w-100"
+          placeholder="Buscar..."
+        />
+        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+      </div>
+    </div>
+  }
+
+  @if (tipoMenu === 'home') {
+    <div>
+      <h1 class="fw-semibold fs-1">Inicio</h1>
+      <p class="text-muted mb-0">Resumen del Sistema de Administración</p>
+    </div>
+  }
+
+  <ng-content></ng-content>
+</nav>

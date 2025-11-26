@@ -1,0 +1,59 @@
+<div class="prestamos-container">
+
+  <div class="header">
+    <h2>Mis préstamos</h2>
+    <div class="filters">
+      @for (estado of estados; track $index) {
+        <button
+          class="btn-filter"
+          [class.active]="selectedEstado === estado"
+          (click)="setEstado(estado)">
+          {{ estado.replace('_', ' ') }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="state">
+      <div class="spinner"></div>
+      <p>Cargando préstamos...</p>
+    </div>
+  } @else if (prestamos.length === 0) {
+    <div class="state empty">
+      <p>No tienes préstamos en “{{ selectedEstado.replace('_', ' ') }}”.</p>
+    </div>
+  } @else {
+    <div class="list-container">
+      @for (p of prestamos; track p.Id) {
+        <div class="card">
+          <div class="img-wrap">
+            <img
+              [src]="p.product.Image_Url || 'assets/placeholder.png'"
+              (error)="fallbackImage($event)"
+              alt="Imagen del producto"
+              class="card-img">
+          </div>
+          <div class="card-body">
+            <div class="title-line">
+              <h3 class="title">{{ p.product.Product_Name }}</h3>
+              <span [class]="getStatusClass(p.Status)">{{ p.Status.replace('_', ' ') }}</span>
+            </div>
+            <p class="desc">{{ p.product.Description }}</p>
+            <div class="meta">
+              <div>
+                <span class="label">Solicitud:</span>
+                <span class="value">{{ p.Request_Date  }}</span>
+              </div>
+              <div>
+                <span class="label">Devolución:</span>
+                <span class="value">{{ p.Return_Date ? p.Return_Date : 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+</div>

@@ -1,0 +1,16 @@
+<div class="layout-container d-flex" [class.sidebar-closed]="!isSidebarOpen">
+
+  <app-bar [isOpen]="isSidebarOpen"></app-bar>
+
+  <div class="main-content flex-grow-1">
+
+    <app-header 
+      [tipoMenu]="currentTipoMenu" 
+      (sidebarToggle)="onSidebarToggle()">
+    </app-header>
+
+    <div class="container-fluid mt-3">
+      <router-outlet (activate)="onActivate($event)"></router-outlet>
+    </div>
+  </div>
+</div>

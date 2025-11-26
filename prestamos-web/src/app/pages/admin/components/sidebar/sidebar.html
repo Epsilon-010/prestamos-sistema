@@ -1,0 +1,17 @@
+<div class="sidebar p-3" [class.open]="isOpen">
+  <h2 class="fw-bold mt-4 mb-4 text-center">Préstamos</h2>
+
+  <ul class="nav flex-column">
+    @for (item of menuList; track $index) {
+      <li class="nav-item mb-2">
+        <a
+          class="nav-link text-dark d-flex align-items-center gap-2 fs-4"
+          [routerLink]="item.route"
+          routerLinkActive="active bg-white rounded-3 shadow-m"
+        >
+          <i [class]="item.icon"></i> {{ item.name }}
+        </a>
+      </li>
+    }
+  </ul>
+</div>

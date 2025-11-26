@@ -1,0 +1,53 @@
+<header class="header shadow-sm">
+  <div class="d-flex align-items-center justify-content-between w-100">
+
+    <h1 class="title m-0">
+      {{ tipoMenu === 'solicitudes' ? 'Solicitudes' : 'Artículos' }}
+    </h1>
+
+    @if (tipoMenu === 'solicitudes') {
+      <div class="filters">
+        <button 
+          class="btn-filter" 
+          [class.active]="currentFilter === 'encurso'"
+          (click)="setFilter('encurso')">
+          En curso
+        </button>
+
+        <button 
+          class="btn-filter"
+          [class.active]="currentFilter === 'enespera'"
+          (click)="setFilter('enespera')">
+          En espera
+        </button>
+
+        <button 
+          class="btn-filter"
+          [class.active]="currentFilter === 'finalizadas'"
+          (click)="setFilter('finalizadas')">
+          Finalizadas
+        </button>
+
+        <button 
+          class="btn-filter"
+          [class.active]="currentFilter === 'rechazadas'"
+          (click)="setFilter('rechazadas')">
+          Rechazadas
+        </button>
+      </div>
+    }
+
+    @if (tipoMenu === 'articulos') {
+      <div class="search-container">
+        <input 
+          type="text"
+          class="search-input"
+          placeholder="Buscar artículo..."
+          [(ngModel)]="searchText"
+          (input)="emitSearch()">
+      </div>
+    }
+
+  </div>
+</header>
+

@@ -1,0 +1,78 @@
+<div class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Crear Nuevo Producto</h2>
+      <button type="button" class="btn-close" (click)="onCancel()">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="upload-container" (click)="fileInput.click()">
+        @if (preview) {
+          <img [src]="preview" class="preview-img">
+        } @else {
+          <i class="bi bi-upload"></i>
+        }
+        <input type="file" #fileInput hidden (change)="onFileSelected($event)">
+      </div>
+
+      <form class="form-container" #itemForm="ngForm">
+
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input
+            type="text"
+            ngModel
+            name="nombre"
+            class="form-input"
+            [(ngModel)]="item.nombre"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Código</label>
+          <input
+            type="text"
+            ngModel
+            name="codigo"
+            class="form-input"
+            [(ngModel)]="item.codigo"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Categoría</label>
+          <input
+            type="text"
+            ngModel
+            name="categoria"
+            class="form-input"
+            [(ngModel)]="item.categoria"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <textarea
+            ngModel
+            class="form-textarea"
+            name="descripcion"
+            [(ngModel)]="item.descripcion"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-cancel" (click)="onCancel()">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="!itemForm.valid" (click)="onSubmit()">Guardar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+

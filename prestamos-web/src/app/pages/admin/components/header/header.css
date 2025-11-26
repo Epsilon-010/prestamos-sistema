@@ -1,0 +1,84 @@
+.btn-mint {
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-mint::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: left 0.5s ease;
+}
+
+.btn-mint:hover::after {
+  left: 125%;
+}
+
+.btn-mint:hover {
+  background: linear-gradient(180deg, #A8E0D0 0%, #8ECDB8 100%);
+  color: #fff; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05); 
+}
+
+.btn-filter {
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-filter:hover {
+    background: linear-gradient(180deg, #A8E0D0 0%, #8ECDB8 100%);
+
+  transform: rotate(10deg) scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.navbar {
+  padding: 2rem 1rem; /* vertical u horizontal según quieras */
+}
+
+.custom-btn {
+  font-size: 24px;      /* Tamaño del texto/ícono */
+  padding: 12px 20px;   /* Espaciado interno */
+}
+
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn.text-white:hover {
+  background-color: #7abfa8 !important;
+}
+
+.custom-hover:hover,
+.custom-hover:focus {
+  border-color: #8ecdb8 !important;
+  box-shadow: none !important; /* quita el glow azul típico de Bootstrap */
+}
+
+
+.search-input {
+  transition: all 0.3s ease;
+}
+
+.search-input:hover,
+.search-input:focus {
+  border-color: #8ecdb8 !important;
+  box-shadow: 0 0 0 0.25rem rgba(142, 205, 184, 0.3);
+}
+
+.search-input:hover + i,
+.search-input:focus + i {
+  color: #8ecdb8 !important; /* cambia el color del ícono al enfocar */
+}
